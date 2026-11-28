@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a56">
+<title>SAKIB'S STUDY</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#071426;--panel:#102544;--panel2:#16345e;--blue:#2563eb;--cyan:#7dd3fc;--text:#eef5ff;--muted:#afc1d9;--line:#29466d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#071426,#0b1d38 55%,#081426);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 18px;background:#102a56;border-bottom:1px solid #31517d;position:sticky;top:0;z-index:3}
+.brand{font-size:22px;font-weight:850;letter-spacing:.4px}.sub{color:#c7d8ef;font-size:13px;margin-top:4px}
+main{max-width:900px;margin:auto;padding:16px 14px 92px}.welcome{background:linear-gradient(120deg,#163d76,#102544);border:1px solid #31598b;border-radius:18px;padding:18px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.tile{cursor:pointer;text-align:left;color:var(--text);font:inherit}.tile b{display:block;margin-top:8px}.tile span{font-size:23px}
+button,.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#24456f;border:1px solid #3d5f8b}input,select,textarea{width:100%;background:#091a30;color:var(--text);border:1px solid #365477;border-radius:10px;padding:11px;font:inherit;margin:5px 0 10px}
+label{display:block;color:#c8d8ec;font-size:13px;margin-top:8px}.section{display:none}.section.active{display:block}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d203b;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px;z-index:5}
+nav button{background:transparent;color:#c8d8ec;padding:8px 5px;font-size:11px;flex:1}nav button.active{color:#7dd3fc;background:#18375f}
+.small{font-size:12px}.pill{display:inline-block;background:#1b416f;color:#cfe6ff;border-radius:20px;padding:4px 8px;font-size:11px}
+.answer{display:block;margin:7px 0;background:#18375f;border:1px solid #365b89;text-align:left;width:100%}.correct{background:#14532d!important}.wrong{background:#7f1d1d!important}
+.progress{height:9px;background:#203957;border-radius:10px;overflow:hidden}.progress i{display:block;height:100%;background:#38bdf8;width:0}
+footer{text-align:center;color:#8199b8;font-size:11px;margin:24px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="brand">📘 SAKIB'S STUDY</div><div class="sub">WBBSE Madhyamik 2027 · Your personal study space</div></header>
+<main>
+<section id="home" class="section active">
+ <div class="welcome"><div class="pill">YOUR STUDY DASHBOARD</div><h2 style="font-size:23px;margin:12px 0 5px">Welcome back, Sakib!</h2><div class="muted">Small steps every day make a strong result.</div></div>
+ <h2>Study tools</h2>
+ <div class="grid">
+  <button class="tile" onclick="show('notes')"><span>📚</span><b>Chapter-wise notes</b><small class="muted">Organise your chapters</small></button>
+  <button class="tile" onclick="show('mcq')"><span>✅</span><b>MCQ practice</b><small class="muted">Test your knowledge</small></button>
+  <button class="tile" onclick="show('pyq')"><span>📄</span><b>Previous questions</b><small class="muted">Add board questions</small></button>
+  <button class="tile" onclick="show('mock')"><span>📝</span><b>Mock tests</b><small class="muted">Practise exam-style tests</small></button>
+  <button class="tile" onclick="show('formulas')"><span>➗</span><b>Formula sheets</b><small class="muted">Keep formulas handy</small></button>
+  <button class="tile" onclick="show('important')"><span>⭐</span><b>Important questions</b><small class="muted">Your revision list</small></button>
+  <button class="tile" onclick="show('timetable')"><span>🗓️</span><b>Study timetable</b><small class="muted">Plan your day</small></button>
+  <button class="tile" onclick="show('progress')"><span>📈</span><b>Progress tracking</b><small class="muted">Track completed work</small></button>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Today's focus</h3><p class="muted small">Choose one chapter, revise it, then solve questions. You can add your own tasks in the timetable.</p></div>
+</section>
+
+<section id="notes" class="section">
+ <h2>📚 Chapter-wise notes</h2><p class="muted small">Save your own short notes by subject and chapter. Data stays on this device.</p>
+ <label>Subject</label><select id="noteSubject"></select>
+ <label>Chapter / topic</label><input id="noteChapter" placeholder="e.g. Heredity and Common Genetic Diseases">
+ <label>Your notes</label><textarea id="noteText" rows="5" placeholder="Write or paste your revision notes..."></textarea>
+ <button onclick="addEntry('notes')">Save notes</button><div id="notesList" class="card" style="margin-top:14px"></div>
+</section>
+
+<section id="mcq" class="section">
+ <h2>✅ MCQ practice</h2><p class="muted small">A few starter questions. Add your own question bank as you study.</p>
+ <div class="card" id="quizCard"></div>
+ <div class="row" style="margin-top:10px"><button class="secondary" onclick="prevQ()">Previous</button><button onclick="nextQ()">Next question</button></div>
+ <p id="quizScore" class="muted small"></p>
+</section>
+
+<section id="pyq" class="section">
+ <h2>📄 Previous year questions</h2><p class="muted small">Add questions from your verified WBBSE papers and record the year.</p>
+ <label>Subject</label><select id="pyqSubject"></select><label>Year</label><input id="pyqYear" placeholder="e.g. 2025" inputmode="numeric"><label>Question</label><textarea id="pyqText" rows="3" placeholder="Type the question..."></textarea>
+ <button onclick="addEntry('pyq')">Save question</button><div id="pyqList" class="card" style="margin-top:14px"></div>
+</section>
+
+<section id="mock" class="section">
+ <h2>📝 Mock tests</h2><div class="card"><h3>Quick self-test</h3><p class="muted small">Choose a subject, set a target score, and record your result after completing a paper.</p>
+ <label>Subject</label><select id="mockSubject"></select><label>Test name</label><input id="mockName" placeholder="e.g. Life Science Chapter 3"><label>Marks obtained</label><input id="mockMarks" type="number" min="0" placeholder="e.g. 18"><label>Total marks</label><input id="mockTotal" type="number" min="1" placeholder="e.g. 20"><button onclick="saveMock()">Save result</button></div><div id="mockList" class="card" style="margin-top:14px"></div>
+</section>
+
+<section id="formulas" class="section">
+ <h2>➗ Formula sheets</h2><label>Subject</label><select id="formulaSubject"></select><label>Formula / heading</label><input id="formulaTitle" placeholder="e.g. Simple Interest"><label>Formula and meaning</label><textarea id="formulaText" rows="3" placeholder="Write the formula..."></textarea><button onclick="addEntry('formulas')">Save formula</button><div id="formulasList" class="card" style="margin-top:14px"></div>
+</section>
+
+<section id="important" class="section">
+ <h2>⭐ Important questions</h2><label>Subject</label><select id="importantSubject"></select><label>Question</label><textarea id="importantText" rows="3" placeholder="Add a question for revision..."></textarea><button onclick="addEntry('important')">Add to revision list</button><div id="importantList" class="card" style="margin-top:14px"></div>
+</section>
+
+<section id="timetable" class="section">
+ <h2>🗓️ Study timetable</h2><label>Time</label><input id="taskTime" type="time"><label>Subject / task</label><input id="taskText" placeholder="e.g. Mathematics – Ratio and Proportion"><button onclick="addTask()">Add study task</button><div id="taskList" class="card" style="margin-top:14px"></div>
+</section>
+
+<section id="progress" class="section">
+ <h2>📈 Progress tracking</h2><div class="card"><h3>Saved study material</h3><div id="progressStats"></div></div>
+ <div class="card" style="margin-top:12px"><h3>Study checklist</h3><p class="muted small">Tick a task when you finish it.</p><div id="checklist"></div></div>
+ <button class="secondary" style="margin-top:12px" onclick="exportData()">Export my study data</button>
+</section>
+<footer>SAKIB'S STUDY · Personal learning app · Not an official WBBSE app</footer>
+</main>
+<nav>
+<button class="active" onclick="show('home',this)">⌂<br>Home</button><button onclick="show('notes',this)">📚<br>Notes</button><button onclick="show('mcq',this)">✓<br>MCQ</button><button onclick="show('timetable',this)">🗓️<br>Plan</button><button onclick="show('progress',this)">↗<br>Progress</button>
+</nav>
+<script>
+const subjects=["Mathematics","Physical Science","Life Science","History","Geography","English"];
+const keys=["notes","pyq","formulas","important","tasks","mocks","checks"];
+let db={};try{db=JSON.parse(localStorage.getItem("sakibStudyData")||"{}")}catch(e){db={}}
+keys.forEach(k=>db[k]??=[]);
+function save(){localStorage.setItem("sakibStudyData",JSON.stringify(db));renderAll()}
+function fillSelects(){["noteSubject","pyqSubject","mockSubject","formulaSubject","importantSubject"].forEach(id=>{let e=document.getElementById(id);e.innerHTML=subjects.map(s=>`<option>${s}</option>`).join("")})}
+function show(id,btn){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");renderAll()}
+const cfg={notes:["noteSubject","noteChapter","noteText"],pyq:["pyqSubject","pyqYear","pyqText"],formulas:["formulaSubject","formulaTitle","formulaText"],important:["importantSubject","importantText"]};
+function addEntry(k){let ids=cfg[k],vals=ids.map(id=>document.getElementById(id).value.trim());if(vals.some(v=>!v)){alert("Please fill in all fields.");return}db[k].unshift({vals,done:false});ids.slice(1).forEach(id=>document.getElementById(id).value="");save()}
+function renderList(k,id){let el=document.getElementById(id);if(!db[k].length){el.innerHTML='<p class="muted small">Nothing saved yet. Add your first item above.</p>';return}el.innerHTML=db[k].map((x,i)=>`<div class="item"><b>${esc(x.vals[0])}</b><div class="muted small">${esc(x.vals.slice(1).join(" · "))}</div><button class="secondary small" onclick="removeItem('${k}',${i})" style="margin-top:8px">Delete</button></div>`).join("")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function removeItem(k,i){db[k].splice(i,1);save()}
+function addTask(){let t=document.getElementById("taskTime").value,v=document.getElementById("taskText").value.trim();if(!t||!v){alert("Add both time and task.");return}db.tasks.push({time:t,text:v,done:false});document.getElementById("taskText").value="";save()}
+function saveMock(){let s=document.getElementById("mockSubject").value,n=document.getElementById("mockName").value.trim(),m=Number(document.getElementById("mockMarks").value),tot=Number(document.getElementById("mockTotal").value);if(!n||!tot||m<0||m>tot){alert("Enter a test name and a valid score.");return}db.mocks.unshift({subject:s,name:n,marks:m,total:tot});save()}
+function renderAll(){renderList("notes","notesList");renderList("pyq","pyqList");renderList("formulas","formulasList");renderList("important","importantList");
+ document.getElementById("taskList").innerHTML=db.tasks.length?db.tasks.sort((a,b)=>a.time.localeCompare(b.time)).map((t,i)=>`<div class="item"><label><input style="width:auto" type="checkbox" ${t.done?"checked":""} onchange="db.tasks[${i}].done=this.checked;save()"> ${esc(t.time)} — ${esc(t.text)}</label></div>`).join(""):'<p class="muted small">No study tasks yet.</p>';
+ document.getElementById("mockList").innerHTML=db.mocks.length?db.mocks.map(m=>`<div class="item"><b>${esc(m.name)}</b><div class="muted small">${esc(m.subject)} · ${m.marks}/${m.total} (${Math.round(m.marks/m.total*100)}%)</div></div>`).join(""):'<p class="muted small">No mock results recorded yet.</p>';
+ document.getElementById("progressStats").innerHTML=keys.slice(0,4).map(k=>`<div class="item">${k[0].toUpperCase()+k.slice(1)} <b style="float:right">${db[k].length}</b></div>`).join("")+`<div class="item">Mock tests <b style="float:right">${db.mocks.length}</b></div><div class="item">Completed timetable tasks <b style="float:right">${db.tasks.filter(t=>t.done).length}/${db.tasks.length}</b></div>`;
+ document.getElementById("checklist").innerHTML=["Revise one chapter","Solve 10 MCQs","Practise written answers","Review mistakes"].map((x,i)=>`<label><input style="width:auto" type="checkbox" ${db.checks[i]?"checked":""} onchange="db.checks[${i}]=this.checked;save()"> ${x}</label>`).join("");
+}
+const qs=[{q:"Which molecule carries hereditary information in most living organisms?",a:["DNA","Glucose","Starch","Water"],c:0},{q:"The SI unit of electric current is:",a:["Volt","Ampere","Ohm","Joule"],c:1},{q:"Which gas is mainly used by plants during photosynthesis?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],c:2},{q:"The mean of 2, 4 and 6 is:",a:["3","4","5","6"],c:1}];let qi=0,answers={};
+function renderQuiz(){let q=qs[qi];document.getElementById("quizCard").innerHTML=`<div class="pill">QUESTION ${qi+1} / ${qs.length}</div><h3 style="margin-top:12px">${q.q}</h3>${q.a.map((a,i)=>`<button class="answer ${answers[qi]===i?(i===q.c?"correct":"wrong"):""}" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}`;let score=qs.filter((q,i)=>answers[i]===q.c).length;document.getElementById("quizScore").textContent=`Score so far: ${score}/${qs.length}`}
+function choose(i){answers[qi]=i;renderQuiz()}function nextQ(){qi=(qi+1)%qs.length;renderQuiz()}function prevQ(){qi=(qi+qs.length-1)%qs.length;renderQuiz()}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sakibs-study-backup.json";a.click();URL.revokeObjectURL(a.href)}
+fillSelects();renderAll();renderQuiz();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js");
+</script>
+</body></html>

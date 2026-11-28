@@ -1,0 +1,11 @@
+{
+  "name": "SAKIB'S STUDY",
+  "short_name": "SAKIB STUDY",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#102a56",
+  "description": "Personal WBBSE Madhyamik 2027 study app",
+  "icons": []
+}
